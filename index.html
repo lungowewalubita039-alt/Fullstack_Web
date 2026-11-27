@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>IT Helpdesk Tickets</title>
+  <link rel="stylesheet" href="./css/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <p class="brand">IT Helpdesk Tickets</p>
+      <nav aria-label="Main navigation">
+        <ul class="nav-list">
+          <li><a href="#home">Home</a></li>
+          <li><a href="#manage">Manage Records</a></li>
+          <li><a href="#about">About</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content" class="container">
+    <!-- HOME -->
+    <section id="home" class="panel hero" aria-labelledby="home-heading">
+      <h1 id="home-heading">IT Helpdesk Tickets</h1>
+      <p class="lead">
+        Log computer, network, printer, email and account problems for the campus IT helpdesk.
+        Each ticket is given a number, a category and a status so the IT support team can
+        track it from <strong>Pending</strong> to <strong>In progress</strong> to <strong>Completed</strong>.
+      </p>
+      <a class="button primary" href="#manage">Log or manage a ticket</a>
+    </section>
+
+    <!-- MANAGE RECORDS -->
+    <section id="manage" class="panel" aria-labelledby="manage-heading">
+      <h2 id="manage-heading">Manage Records</h2>
+
+      <div id="message" class="message" role="status" aria-live="polite" hidden></div>
+
+      <div class="record-grid">
+        <!-- FORM -->
+        <form id="record-form" class="card" novalidate>
+          <h3 id="form-heading">Log a new ticket</h3>
+
+          <p id="editing-id" class="editing-id" hidden></p>
+
+          <div class="field">
+            <label for="title">Title</label>
+            <input id="title" name="title" type="text" maxlength="80" required
+                   aria-describedby="title-hint">
+            <small id="title-hint" class="hint">3 to 80 characters.</small>
+          </div>
+
+          <div class="field">
+            <label for="category">Category</label>
+            <input id="category" name="category" type="text" maxlength="40" list="category-options" required
+                   aria-describedby="category-hint">
+            <datalist id="category-options">
+              <option value="Hardware"></option>
+              <option value="Software"></option>
+              <option value="Network"></option>
+              <option value="Email"></option>
+              <option value="Printing"></option>
+              <option value="Account access"></option>
+            </datalist>
+            <small id="category-hint" class="hint">2 to 40 characters, e.g. Hardware, Software, Network.</small>
+          </div>
+
+          <div class="field">
+            <label for="description">Description</label>
+            <textarea id="description" name="description" rows="4" maxlength="300" required
+                      aria-describedby="description-hint"></textarea>
+            <small id="description-hint" class="hint">5 to 300 characters.</small>
+          </div>
+
+          <div class="field">
+            <label for="status">Status</label>
+            <select id="status" name="status" required>
+              <option value="Pending">Pending</option>
+              <option value="In progress">In progress</option>
+              <option value="Completed">Completed</option>
+            </select>
+          </div>
+
+          <div class="actions">
+            <button id="save-button" type="submit" class="button primary">Add ticket</button>
+            <button id="cancel-edit" type="button" class="button" hidden>Cancel Edit</button>
+          </div>
+        </form>
+
+        <!-- LIST -->
+        <div class="card">
+          <h3>Tickets</h3>
+          <div class="filters">
+            <div class="field">
+              <label for="search">Search by title</label>
+              <input id="search" type="search" placeholder="e.g. printer">
+            </div>
+            <div class="field">
+              <label for="status-filter">Filter by status</label>
+              <select id="status-filter">
+                <option value="All">All</option>
+                <option value="Pending">Pending</option>
+                <option value="In progress">In progress</option>
+                <option value="Completed">Completed</option>
+              </select>
+            </div>
+          </div>
+
+          <p id="record-count" class="count" aria-live="polite"></p>
+          <p id="empty-message" class="empty" hidden></p>
+          <button id="retry-button" type="button" class="button" hidden>Try loading again</button>
+          <ul id="record-list" class="record-list"></ul>
+        </div>
+      </div>
+
+      <!-- DETAILS -->
+      <section id="details" class="card details" aria-labelledby="details-heading" hidden tabindex="-1">
+        <h3 id="details-heading">Ticket details</h3>
+        <dl class="details-list">
+          <dt>ID</dt><dd id="detail-id"></dd>
+          <dt>Title</dt><dd id="detail-title"></dd>
+          <dt>Category</dt><dd id="detail-category"></dd>
+          <dt>Description</dt><dd id="detail-description"></dd>
+          <dt>Status</dt><dd id="detail-status"></dd>
+        </dl>
+        <button id="close-details" type="button" class="button">Close details</button>
+      </section>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about" class="panel" aria-labelledby="about-heading">
+      <h2 id="about-heading">About</h2>
+      <dl class="details-list">
+        <dt>Project name</dt><dd>IT Helpdesk Tickets</dd>
+        <dt>Student name</dt><dd>Lungowe Faith Walubita</dd>
+        <dt>Student number</dt><dd>202502091</dd>
+        <dt>Course</dt><dd>ICT251 Introduction to Web Technologies &ndash; Activity 8</dd>
+        <dt>Backend API guide</dt><dd><a id="api-guide-link" href="#">API guide</a></dd>
+        <dt>Health check</dt><dd><a id="health-link" href="#">/health</a></dd>
+      </dl>
+      <h3>How to use the system</h3>
+      <ol>
+        <li>Open <a href="#manage">Manage Records</a>. Tickets are loaded from the shared online database.</li>
+        <li>To report a problem, fill in the title, category, description and status, then press <strong>Add ticket</strong>.</li>
+        <li>Use <strong>View</strong> to see full details, <strong>Edit</strong> to change a ticket (then <strong>Save changes</strong> or <strong>Cancel Edit</strong>), and <strong>Delete</strong> to remove it after confirming.</li>
+        <li>Use the search box and status filter to find tickets. The count shows how many are displayed.</li>
+      </ol>
+      <p class="notice">
+        This version stores records in a <strong>Node.js backend with an SQLite database</strong>,
+        so the same records appear on every device. If the server was idle, the first load can take up to a minute.
+      </p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>IT Helpdesk Tickets &middot; ICT251 Activity 8 &middot; Made-up demonstration data</p>
+    </div>
+  </footer>
+
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>
